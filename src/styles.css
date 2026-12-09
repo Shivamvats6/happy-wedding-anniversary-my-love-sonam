@@ -127,3 +127,27 @@
   backdrop-filter:blur(12px);
 }
 .music-start-prompt:active{transform:translateX(-50%) scale(.97)}
+
+
+/* Premium name lockup */
+.brand-names{white-space:nowrap;font-size:clamp(15px,1.7vw,21px);letter-spacing:1.1px}
+.brand-names i{font-style:italic;margin:0 3px}
+
+/* Distinct, soft romantic iconography behind each reason */
+.reason{position:relative;isolation:isolate;overflow:hidden;border-radius:3px;min-height:174px;padding:27px 29px;background:linear-gradient(145deg,rgba(53,19,33,.94),rgba(25,8,16,.98));box-shadow:inset 0 1px 0 rgba(255,226,232,.06),0 15px 35px rgba(0,0,0,.14)}
+.reason:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 88% 18%,rgba(222,104,133,.13),transparent 42%)}
+.reason .reason-number{position:relative;z-index:2;margin-bottom:18px}
+.reason .reason-watermark{position:absolute;right:18px;top:24px;width:78px;height:78px;color:rgba(236,132,157,.13);z-index:0;transform:rotate(-10deg);transition:transform .5s ease,color .5s ease}
+.reason:hover .reason-watermark{transform:rotate(0) scale(1.12);color:rgba(236,132,157,.22)}
+.reason .reason-heart{position:relative;z-index:2;color:#e85b72}
+.reason p{position:relative;z-index:2;max-width:260px;margin-top:14px}
+.reason:nth-child(2) .reason-watermark{color:rgba(235,172,184,.15)}
+.reason:nth-child(3) .reason-watermark{color:rgba(239,177,137,.15)}
+.reason:nth-child(4) .reason-watermark{color:rgba(199,151,190,.15)}
+.reason:nth-child(5) .reason-watermark{color:rgba(241,191,128,.15)}
+.reason:nth-child(6) .reason-watermark{color:rgba(222,145,177,.15)}
+
+/* Persistent background music control */
+.music-float{position:fixed;z-index:35;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(244,171,187,.48);border-radius:999px;color:#fff3f5;background:linear-gradient(125deg,rgba(143,35,65,.96),rgba(66,15,34,.96));box-shadow:0 12px 36px rgba(0,0,0,.42),0 0 28px rgba(226,80,116,.16);backdrop-filter:blur(14px);font:600 10px 'DM Sans',sans-serif;letter-spacing:.7px;cursor:pointer}
+.music-float-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:rgba(255,231,236,.15)}
+.music-float:active{transform:scale(.97)}

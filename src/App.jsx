@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Heart, Sparkles, Play, Pause, Volume2, VolumeX, ChevronDown, Stars, Camera, Music2 } from 'lucide-react';
+import { Heart, Sparkles, Play, Pause, Volume2, VolumeX, ChevronDown, Stars, Camera, Music2, Smile, HandHeart, Flower2, House, Infinity, Sun } from 'lucide-react';
 
 const photos = [
   { src: '/media/photo-1.jpg', label: 'The beginning' },
@@ -16,39 +16,101 @@ function Section({ children, id, className='' }) {
 function App() {
   const [playing,setPlaying] = useState(false);
   const [muted,setMuted] = useState(false);
-  const [showMusicPrompt,setShowMusicPrompt] = useState(false);
+  const [needsAudioUnlock,setNeedsAudioUnlock] = useState(false);
   const { scrollYProgress } = useScroll();
   const width = useTransform(scrollYProgress,[0,1],['0%','100%']);
   const [opened,setOpened] = useState(false);
   const audioRef = useRef(null);
+  const audioUnlockRef = useRef(false);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.muted = muted;
-    // Try autoplay on first page load. Browsers may block audible autoplay
-    // until the visitor interacts with the page.
+
+    audio.volume = 0.72;
+    audio.muted = false;
+
+    // First try audible autoplay. If the browser blocks it, start muted
+    // autoplay and unlock sound on the visitor's first interaction.
     audio.play()
-      .then(() => { setPlaying(true); setShowMusicPrompt(false); })
-      .catch(() => { setPlaying(false); setShowMusicPrompt(true); });
-  }, []);
-  useEffect(() => { if (audioRef.current) audioRef.current.muted = muted; }, [muted]);
-  return <div className="site-shell">
-    <motion.div className="progress" style={{width}} />
-    {showMusicPrompt && <motion.button
-      className="music-start-prompt"
-      initial={{opacity:0, y:24}}
-      animate={{opacity:1, y:0}}
-      onClick={async () => {
+      .then(() => setPlaying(true))
+      .catch(async () => {
+        audio.muted = true;
+        setMuted(true);
         try {
-          await audioRef.current?.play();
+          await audio.play();
           setPlaying(true);
-          setShowMusicPrompt(false);
+          setNeedsAudioUnlock(true);
         } catch {
           setPlaying(false);
+          setNeedsAudioUnlock(true);
         }
-      }}
-    ><Music2 size={17}/> Tap to play our song <Heart size={14} fill="currentColor"/></motion.button>}
-    <nav className="nav"><a className="brand" href="#top"><span className="brand-mark"><Heart size={14} fill="currentColor"/></span> S <i>&</i> S</a><span className="nav-note">A little love story · 10.12.2025 — forever</span><a href="#letter" className="nav-link">A letter for you <Heart size={13}/></a></nav>
+      });
+
+    const unlockAudio = async () => {
+      if (audioUnlockRef.current) return;
+      audioUnlockRef.current = true;
+      try {
+        audio.muted = false;
+        setMuted(false);
+        await audio.play();
+        setPlaying(true);
+      } catch {
+        setPlaying(false);
+      }
+      setNeedsAudioUnlock(false);
+      window.removeEventListener('pointerdown', unlockAudio, true);
+      window.removeEventListener('keydown', unlockAudio, true);
+    };
+
+    window.addEventListener('pointerdown', unlockAudio, true);
+    window.addEventListener('keydown', unlockAudio, true);
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio, true);
+      window.removeEventListener('keydown', unlockAudio, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted;
+  }, [muted]);
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      setPlaying(false);
+      return;
+    }
+    try {
+      audio.muted = false;
+      setMuted(false);
+      await audio.play();
+      setPlaying(true);
+      setNeedsAudioUnlock(false);
+    } catch {
+      setPlaying(false);
+      setNeedsAudioUnlock(true);
+    }
+  };
+  return <div className="site-shell">
+    <motion.div className="progress" style={{width}} />
+    <motion.button
+      className="music-float"
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1.1 }}
+      onClick={toggleMusic}
+      aria-label={playing ? 'Pause background music' : 'Play background music'}
+      title={playing ? 'Pause our song' : 'Play our song'}
+    >
+      <span className="music-float-icon">{playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</span>
+      <span>{playing ? 'Pause song' : 'Play song'}</span>
+      <Heart size={13} fill="currentColor" />
+    </motion.button>
+    <nav className="nav"><a className="brand" href="#top"><span className="brand-mark"><Heart size={14} fill="currentColor"/></span> <span className="brand-names">Sonam <i>&</i> Shivam</span></a><span className="nav-note">A little love story · 10.12.2025 — forever</span><a href="#letter" className="nav-link">A letter for you <Heart size={13}/></a></nav>
     <main id="top">
       <section className="hero">
         <div className="hero-glow glow-one"/><div className="hero-glow glow-two"/>
@@ -59,7 +121,7 @@ function App() {
           <motion.a href="#story" className="discover" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.1}}>Explore our little universe <ChevronDown size={16}/></motion.a>
         </div>
         <motion.div className="hero-photo" initial={{opacity:0,scale:.92,rotate:3}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.1,delay:.4}}>
-          <img src="/media/hero-couple.JPG" alt="A favourite photo of us" onError={e=>e.currentTarget.style.opacity=0}/>
+          <img src="/media/hero-couple.jpg" alt="A favourite photo of us" onError={e=>e.currentTarget.style.opacity=0}/>
           <div className="photo-fallback"><Heart size={32}/><span>Our favourite moment</span><small>Add your photo here</small></div>
           <div className="photo-caption">my forever favourite <Heart size={12} fill="currentColor"/></div>
         </motion.div>
@@ -109,7 +171,7 @@ function App() {
             controls
             playsInline
             preload="metadata"
-            poster="/media/hero-couple.jpg"
+            poster="/media/wedding-video-poster.jpg"
           >
             <source src="/media/wedding-video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
@@ -135,7 +197,21 @@ function App() {
       <Section className="reasons section-pad">
         <div className="section-kicker">03 — A THOUSAND REASONS</div><h2>Things I love<br/><em>about you.</em></h2>
         <div className="reasons-grid">
-          {['The way your smile changes my whole day.','How you make even silence feel beautiful.','Your heart, your kindness, your little ways.','The comfort of knowing you are my person.','The way every place feels like home with you.','Simply because you are you.'].map((t,i)=><motion.div className="reason" key={i} whileHover={{scale:1.035}}><span>0{i+1}</span><Heart size={15} fill="currentColor"/><p>{t}</p></motion.div>)}
+          {[
+            { text: 'The way your smile changes my whole day.', Icon: Smile },
+            { text: 'How you make even silence feel beautiful.', Icon: HandHeart },
+            { text: 'Your heart, your kindness, your little ways.', Icon: Flower2 },
+            { text: 'The comfort of knowing you are my person.', Icon: House },
+            { text: 'The way every place feels like home with you.', Icon: Sun },
+            { text: 'Simply because you are you.', Icon: Infinity },
+          ].map(({ text, Icon }, i) => (
+            <motion.div className="reason" key={i} whileHover={{ y: -7, scale: 1.025 }} transition={{ type: 'spring', stiffness: 190 }}>
+              <span className="reason-number">0{i + 1}</span>
+              <Icon className="reason-watermark" aria-hidden="true" strokeWidth={1.1} />
+              <Heart className="reason-heart" size={15} fill="currentColor" />
+              <p>{text}</p>
+            </motion.div>
+          ))}
         </div>
       </Section>
 
@@ -145,8 +221,18 @@ function App() {
           <div className="song-info"><span className="song-label"><Music2 size={13}/> A SONG FOR SONAM</span><h2>Bas Tum <em>Ho</em></h2><p>Original words, from my heart to yours.</p>
             <div className="lyrics">“Teri hansi se subah meri,<br/>Teri baaton se shaam hai.<br/>Tu paas ho toh lagta hai,<br/>Har dua ka naam hai.<br/><br/>Main raahon ko kya dekhoon,<br/>Jab manzil hi tu hai.<br/>Har janam mein, har safar mein,<br/>Meri mohabbat bas tu hai.”</div>
             <audio ref={audioRef} src="/media/our-song.mp3" loop preload="none" />
-            <div className="audio-controls"><button onClick={async()=>{const a=audioRef.current;if(!a)return;if(playing){a.pause();setPlaying(false)}else{try{await a.play();setPlaying(true)}catch{setPlaying(false);alert('Please add your song file at public/media/our-song.mp3 first.')}}}} aria-label="Toggle music"><span className="play-icon">{playing?<Pause size={16}/>:<Play size={16} fill="currentColor"/>}</span>{playing?'Pause song':'Play our song'}</button><button className="mute" onClick={()=>setMuted(!muted)} aria-label="Toggle volume">{muted?<VolumeX size={17}/>:<Volume2 size={17}/>}</button></div>
-            <small className="audio-hint">Our song, playing just for you. If autoplay is blocked, tap the music prompt.</small>
+            <div className="audio-controls">
+              <button onClick={toggleMusic} aria-label={playing ? 'Pause song' : 'Play song'}>
+                <span className="play-icon">{playing ? <Pause size={16}/> : <Play size={16} fill="currentColor"/>}</span>
+                {playing ? 'Pause song' : 'Play our song'}
+              </button>
+              <button className="mute" onClick={() => setMuted(!muted)} aria-label="Toggle volume">
+                {muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}
+              </button>
+            </div>
+            <small className="audio-hint">
+              {needsAudioUnlock ? 'Tap anywhere once to let your browser play the song with sound.' : 'A little melody, playing just for you.'}
+            </small>
           </div>
         </div>
       </Section>
