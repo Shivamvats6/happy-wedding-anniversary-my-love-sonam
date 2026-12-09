@@ -121,7 +121,7 @@ function App() {
           <motion.a href="#story" className="discover" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.1}}>Explore our little universe <ChevronDown size={16}/></motion.a>
         </div>
         <motion.div className="hero-photo" initial={{opacity:0,scale:.92,rotate:3}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.1,delay:.4}}>
-          <img src="/media/hero-couple.jpg" alt="A favourite photo of us" onError={e=>e.currentTarget.style.opacity=0}/>
+          <img src="/media/hero-couple.JPG" alt="A favourite photo of us" onError={e=>e.currentTarget.style.opacity=0}/>
           <div className="photo-fallback"><Heart size={32}/><span>Our favourite moment</span><small>Add your photo here</small></div>
           <div className="photo-caption">my forever favourite <Heart size={12} fill="currentColor"/></div>
         </motion.div>
