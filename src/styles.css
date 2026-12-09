@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f8e9e9;background:#16070d;font-synthesis:none;text-rendering:optimizeLegibility;--red:#e83e58;--rose:#ff9ba9;--cream:#f7e9e4;--muted:#b99fa5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:#16070d}.site-shell{overflow:hidden;position:relative}.progress{height:2px;background:#ff9ba9;position:fixed;top:0;left:0;z-index:20}.nav{height:76px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:absolute;top:0;width:100%;z-index:5}.brand{color:#fff;text-decoration:none;font-family:'Playfair Display';font-size:22px;letter-spacing:2px;display:flex;align-items:center;gap:9px}.brand i{color:var(--rose);font-size:17px}.brand-mark{width:25px;height:25px;border:1px solid #e85b72;border-radius:50%;display:grid;place-items:center;color:var(--rose)}.nav-note,.nav-link{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c5aeb3}.nav-link{display:flex;align-items:center;gap:8px;color:#f3cbd0;text-decoration:none}.hero{min-height:780px;height:100svh;max-height:1000px;position:relative;display:flex;align-items:center;padding:120px 10vw 100px;background:radial-gradient(ellipse at 75% 48%,#571321 0%,#2a0b15 35%,#16070d 72%)}.hero-content{position:relative;z-index:2;max-width:620px}.eyebrow,.section-kicker{font-size:10px;letter-spacing:3px;color:#ef8c9b;display:flex;align-items:center;gap:12px}.hero h1,h2{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-1.5px}.hero h1{font-size:clamp(48px,6.4vw,88px);line-height:1.08;margin:30px 0 24px}.hero h1 em,h2 em{color:#ff9ba9;font-weight:500}.hero-copy{font-size:15px;line-height:1.9;color:#cbb5ba}.discover{display:inline-flex;align-items:center;gap:14px;margin-top:38px;color:#ffe1e4;text-decoration:none;text-transform:uppercase;letter-spacing:1.7px;font-size:10px;border-bottom:1px solid #e96c80;padding-bottom:12px}.hero-photo{position:absolute;width:min(33vw,410px);height:min(57vw,530px);right:11vw;top:50%;transform:translateY(-50%);border:1px solid #f6b5bf66;padding:10px;box-shadow:0 30px 90px #0008;rotate:2deg;background:#3b1420}.hero-photo img,.memory-img img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}.photo-fallback,.img-placeholder{position:absolute;inset:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e99aaa;background:linear-gradient(145deg,#6b1d30,#2a0c17);font-family:'Playfair Display';font-size:20px}.photo-fallback small{font:10px 'DM Sans';letter-spacing:2px;text-transform:uppercase;color:#d3aab3}.photo-caption{position:absolute;bottom:-30px;right:0;display:flex;align-items:center;gap:8px;color:#e99aaa;font:italic 15px 'Playfair Display'}.hero-bottom{position:absolute;bottom:34px;left:10vw;display:flex;align-items:center;gap:15px;color:#94757e;font-size:9px;letter-spacing:2px}.scroll-line{width:60px;height:1px;background:#a24d5e}.hero-glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18}.glow-one{width:250px;height:250px;background:#f12d59;right:30%;top:10%}.glow-two{width:180px;height:180px;background:#a52d49;left:0;bottom:10%}.section-pad{padding:130px 12vw}.intro{text-align:center;max-width:950px;margin:auto}.intro .section-kicker,.reasons>.section-kicker,.song-section>.section-kicker,.letter-section>.section-kicker{justify-content:center}.intro h2,.section-heading h2,.reasons h2,.letter-section h2{font-size:clamp(42px,5vw,66px);line-height:1.15;margin:28px 0}.intro-lead{font:clamp(21px,2.7vw,32px)/1.55 'Playfair Display';color:#f8e7e7}.intro-lead em{color:var(--rose)}.muted-copy{max-width:610px;margin:25px auto;color:#bda6ad;font-size:13px;line-height:2.1}.heart-divider{display:flex;align-items:center;justify-content:center;gap:18px;color:#e95c76;margin-top:45px}.heart-divider span{width:70px;height:1px;background:#713044}.memories{background:#1d0911}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:55px}.section-heading h2{margin-bottom:0}.section-heading p{font-size:12px;line-height:1.9;color:#b99fa5}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.memory-card{margin:0}.memory-img{height:310px;position:relative;padding:7px;border:1px solid #713044;background:#2a101a}.memory-img img{position:relative}.img-placeholder{inset:7px;font-size:14px;background:linear-gradient(150deg,#481524,#28101b);z-index:0}.memory-card figcaption{padding:16px 3px;color:#f4dce0;font:italic 15px 'Playfair Display';display:flex;gap:12px;align-items:center}.memory-card figcaption span{color:#e96a81;font:9px 'DM Sans';letter-spacing:1px}.card-2{margin-top:38px}.card-4{margin-top:38px}.promise-band{padding:85px 20px;text-align:center;background:linear-gradient(100deg,#63182b,#9d263e 50%,#581426);position:relative}.promise-inner p{font:italic clamp(25px,3.2vw,39px)/1.5 'Playfair Display';margin:20px 0}.promise-inner>span{font-size:9px;letter-spacing:3px;color:#ffc1c9}.reasons{text-align:center}.reasons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:55px;text-align:left}.reason{border:1px solid #ffffff17;background:linear-gradient(145deg,#27101a,#1a0910);padding:27px;min-height:155px;transition:border-color .3s}.reason:hover{border-color:#e85b72}.reason span{font-size:9px;color:#a47b85;letter-spacing:2px;display:block;margin-bottom:18px}.reason svg{color:#e85b72}.reason p{font:17px/1.5 'Playfair Display';color:#f1dce0;margin:12px 0 0}.song-section{background:#1d0911}.song-card{max-width:900px;margin:55px auto 0;padding:45px;display:grid;grid-template-columns:220px 1fr;gap:45px;align-items:center;border:1px solid #783044;background:linear-gradient(130deg,#2b101c,#1a0911);box-shadow:0 25px 70px #0004}.vinyl{width:200px;height:200px;border-radius:50%;background:repeating-radial-gradient(circle,#171116 0 3px,#30232b 4px 5px,#151116 6px 8px);display:grid;place-items:center;box-shadow:0 0 0 1px #986073,0 0 35px #0008;animation:spin 18s linear infinite}.vinyl-center{width:58px;height:58px;border-radius:50%;background:#a52b46;color:#ffd1d8;display:grid;place-items:center;border:5px solid #31101c}@keyframes spin{to{transform:rotate(360deg)}}.song-label{font-size:9px;letter-spacing:2px;color:#e78a9a;display:flex;gap:8px;align-items:center}.song-info h2{font-size:48px;margin:15px 0 5px}.song-info>p{font-size:11px;color:#b99fa5}.lyrics{font:italic 16px/1.9 'Playfair Display';color:#f1d6dc;border-left:1px solid #9f3b55;padding-left:20px;margin:25px 0}.audio-controls{display:flex;align-items:center;gap:12px}.audio-controls button{border:0;background:#a72b46;color:white;padding:12px 17px;display:flex;align-items:center;gap:10px;font:11px 'DM Sans';letter-spacing:.5px;cursor:pointer}.audio-controls .mute{background:transparent;border:1px solid #754052;padding:11px}.play-icon{display:grid;place-items:center}.audio-hint{display:block;color:#8e727b;font-size:9px;margin-top:14px;line-height:1.6}.letter-section{text-align:center}.letter{max-width:650px;margin:50px auto 0;background:#f1dfd9;color:#4a1c2a;padding:30px 38px;cursor:pointer;box-shadow:0 25px 70px #0005;transition:transform .4s}.letter-top{display:flex;justify-content:space-between;align-items:center;color:#9c3c52;font-size:9px;letter-spacing:2px;border-bottom:1px solid #d5b8b6;padding-bottom:18px}.envelope-prompt{padding:60px 10px 45px}.seal{width:64px;height:64px;border-radius:50%;background:#9d2944;color:#f9dce0;display:grid;place-items:center;margin:auto;box-shadow:0 6px 18px #7e263c55}.envelope-prompt p{font:italic 22px 'Playfair Display';margin-top:22px}.letter-body{text-align:left;padding:20px 5px 5px;font:15px/1.95 'Playfair Display';animation:reveal .7s ease}.letter-body p{margin:13px 0}.signature{padding-top:15px;color:#8c2d45}.signature em{font-size:28px}.signature svg{vertical-align:middle;color:#b12d4b;margin-left:8px}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.finale{min-height:620px;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#561425,#1b0810 65%);padding:100px 20px;overflow:hidden}.finale h2{font-size:clamp(55px,7vw,90px);margin:25px 0 8px}.finale>p{color:#c5a6af;font:italic 20px 'Playfair Display'}.big-heart{color:#e83e58;margin:35px 0 20px;animation:heartbeat 1.7s ease-in-out infinite}.big-heart svg{width:70px;height:70px;filter:drop-shadow(0 0 25px #ed3b5c88)}@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}45%{transform:scale(1.08)}}.forever{font-size:9px;letter-spacing:3px;color:#f4a2ae}.footer-date{margin-top:75px;color:#9e7b85;font-size:9px;letter-spacing:2px}.footer-date span{color:#e95c76;padding:0 10px}footer{padding:22px;text-align:center;display:flex;justify-content:center;gap:10px;align-items:center;color:#94757e;font-size:10px;letter-spacing:1px}footer svg{color:#e95c76}
+@media(max-width:800px){.nav{height:64px;padding:0 6vw}.nav-note{display:none}.hero{height:auto;min-height:900px;max-height:none;display:flex;flex-direction:column;align-items:flex-start;padding:130px 8vw 90px}.hero h1{font-size:clamp(48px,12vw,70px);margin:23px 0}.hero-copy{font-size:13px}.hero-photo{position:relative;top:auto;right:auto;transform:none;width:75%;height:390px;margin:60px auto 35px;align-self:center}.hero-bottom{left:8vw;bottom:25px}.section-pad{padding:90px 8vw}.section-heading{display:block}.section-heading p{margin-top:20px}.photo-grid{grid-template-columns:repeat(2,1fr);gap:12px}.memory-img{height:250px}.card-2,.card-4{margin-top:22px}.reasons-grid{grid-template-columns:repeat(2,1fr);gap:10px}.reason{padding:19px;min-height:160px}.reason p{font-size:15px}.song-card{grid-template-columns:1fr;padding:28px;gap:28px}.vinyl{width:150px;height:150px;margin:auto}.song-info h2{font-size:42px}.letter{padding:24px 22px}.letter-body{font-size:14px}.finale{min-height:550px}}
+@media(max-width:420px){.nav-link{font-size:8px;letter-spacing:1px}.hero{min-height:850px}.hero-photo{height:340px;width:82%}.section-pad{padding:75px 6vw}.photo-grid{gap:8px}.memory-img{height:205px;padding:5px}.memory-img img{inset:0}.img-placeholder{inset:5px}.memory-card figcaption{font-size:13px;gap:7px}.reasons-grid{grid-template-columns:1fr 1fr}.reason{padding:15px;min-height:170px}.reason p{font-size:14px}.song-card{padding:22px 17px}.lyrics{font-size:15px}.letter{padding:20px 17px}.footer-date{font-size:8px}}
+
+
+/* Premium portrait wedding film experience */
+.wedding-video-section{
+  min-height:100svh;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+  padding:76px 18px 34px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(125,28,55,.42) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(75,15,34,.35) 0%, transparent 45%),
+    linear-gradient(155deg,#10070c 0%,#210b14 48%,#10070c 100%);
+}
+.wedding-video-section:before,
+.wedding-video-section:after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  border:1px solid rgba(222,151,164,.12);
+  border-radius:50%;
+}
+.wedding-video-section:before{width:520px;height:520px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.wedding-video-section:after{width:640px;height:640px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.wedding-video-orb{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.28}
+.wedding-video-orb-one{width:220px;height:220px;background:#c52d55;top:18%;left:-100px}
+.wedding-video-orb-two{width:240px;height:240px;background:#7d254b;right:-110px;bottom:8%}
+.wedding-video-heading{max-width:650px;position:relative;z-index:1}
+.wedding-film-eyebrow{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  color:#d89aa7;font-size:8px;letter-spacing:3px;font-weight:600
+}
+.wedding-film-eyebrow span{width:22px;height:1px;background:linear-gradient(90deg,transparent,#d89aa7)}
+.wedding-film-eyebrow span:last-child{transform:rotate(180deg)}
+.wedding-video-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.12;font-weight:500;letter-spacing:-.8px;
+  margin:13px 0 8px;color:#fff0f2
+}
+.wedding-video-heading h2 em{
+  display:block;color:#efa0ae;font-weight:400;
+  text-shadow:0 0 28px rgba(239,160,174,.18)
+}
+.wedding-video-heading p{font-size:11px;line-height:1.7;color:#c6a5ae;margin:0;letter-spacing:.25px}
+.wedding-video-frame{
+  position:relative;z-index:1;
+  height:min(66svh,720px);
+  width:auto;
+  aspect-ratio:9 / 16;
+  max-width:calc(100vw - 38px);
+  display:flex;align-items:center;justify-content:center;
+  padding:5px;
+  border:1px solid rgba(226,157,171,.58);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,225,230,.16),rgba(106,24,48,.12) 42%,rgba(255,255,255,.04));
+  box-shadow:0 28px 85px rgba(0,0,0,.62),0 0 0 7px rgba(218,119,143,.045),0 0 55px rgba(202,53,91,.18);
+}
+.wedding-video-frame-glow{
+  position:absolute;inset:-2px;border-radius:27px;z-index:-1;
+  background:linear-gradient(135deg,rgba(255,196,207,.32),transparent 32%,transparent 70%,rgba(207,82,113,.25));
+  filter:blur(13px)
+}
+.wedding-portrait-video{
+  display:block;width:100%;height:100%;
+  aspect-ratio:9 / 16;object-fit:contain;
+  border-radius:19px;background:#050305;
+}
+.video-frame-corner{position:absolute;width:17px;height:17px;border-color:#f2bdc8;border-style:solid;opacity:.9;pointer-events:none}
+.corner-tl{top:-1px;left:-1px;border-width:1px 0 0 1px;border-top-left-radius:9px}
+.corner-tr{top:-1px;right:-1px;border-width:1px 1px 0 0;border-top-right-radius:9px}
+.corner-bl{bottom:-1px;left:-1px;border-width:0 0 1px 1px;border-bottom-left-radius:9px}
+.corner-br{bottom:-1px;right:-1px;border-width:0 1px 1px 0;border-bottom-right-radius:9px}
+.wedding-video-caption{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  color:#f0b2bf;font-size:10px;letter-spacing:3px;font-weight:600
+}
+.wedding-video-caption svg{color:#e66e89}
+.wedding-video-caption i{font-family:'Playfair Display';font-style:italic;color:#e98ea1;padding:0 3px}
+.wedding-video-subcaption{font-size:7px;letter-spacing:2.2px;color:#98727e}
+@media(max-width:600px){
+  .wedding-video-section{
+    min-height:100svh;
+    padding:72px 12px 25px;
+    gap:13px;
+    justify-content:center;
+  }
+  .wedding-video-heading{padding:0 7px}
+  .wedding-film-eyebrow{font-size:7px;letter-spacing:2.3px}
+  .wedding-video-heading h2{font-size:clamp(30px,8.2vw,38px);margin:11px 0 7px}
+  .wedding-video-heading p{font-size:10px;max-width:290px;margin:0 auto}
+  .wedding-video-frame{
+    height:min(61svh,560px);
+    width:auto;
+    max-width:calc(100vw - 34px);
+    padding:4px;border-radius:22px;
+  }
+  .wedding-portrait-video{border-radius:17px}
+  .wedding-video-caption{font-size:9px;letter-spacing:2.5px;gap:9px}
+  .wedding-video-subcaption{font-size:6px;letter-spacing:1.7px}
+}
+@media(max-height:700px) and (max-width:600px){
+  .wedding-video-section{padding-top:66px;gap:9px}
+  .wedding-video-frame{height:55svh}
+  .wedding-video-heading h2{font-size:29px;margin:7px 0 4px}
+}
+
+.music-start-prompt{
+  position:fixed; z-index:30; left:50%; bottom:22px; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:14px 20px; border:1px solid #f3a0ad; border-radius:999px;
+  color:#fff0f2; background:linear-gradient(120deg,#9d2944ee,#541426ee);
+  box-shadow:0 12px 38px #0009,0 0 24px #e83e5840;
+  font:600 11px 'DM Sans',sans-serif; letter-spacing:1px; cursor:pointer;
+  backdrop-filter:blur(12px);
+}
+.music-start-prompt:active{transform:translateX(-50%) scale(.97)}
